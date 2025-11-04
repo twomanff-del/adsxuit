@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Ad Reward Adsxuit</title>
+  <script src='//adsxuit.com/cdn/ads.js.php' data-zone='10081280' data-sdk='show_10081280'></script>
+  <style>
+    :root {
+      --primary: #00c853;
+      --primary-dark: #009624;
+      --secondary: #4285f4;
+      --secondary-dark: #3367d6;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #f5f5f5;
+      --gray: #2a2a2a;
+      --card-bg: #1f1f1f;
+      --gold: #ffd700;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(135deg, var(--darker), #1a1a2e);
+      color: var(--light);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(0, 200, 83, 0.1) 0%, transparent 20%),
+                  radial-gradient(circle at 90% 80%, rgba(66, 133, 244, 0.1) 0%, transparent 20%);
+      z-index: -1;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 25px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .developer {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    .developer:hover { background: rgba(0,0,0,0.5); transform: translateY(-2px); }
+    .content { padding: 25px; }
+    .user-info {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .user-badge {
+      position: absolute;
+      top: -10px;
+      right: 15px;
+      background: var(--gold);
+      color: #000;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 15px 10px;
+      width: 45%;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-card h3 { font-size: 14px; margin-bottom: 5px; color: #aaa; }
+    .stat-card .value { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .progress-container { margin: 25px 0; text-align: center; }
+    .progress-label { margin-bottom: 10px; display: flex; justify-content: space-between; font-size: 14px; }
+    .progress-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+    .buttons { display: flex; flex-direction: column; gap: 15px; margin: 25px 0; }
+    .btn-3d {
+      position: relative;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      text-align: center;
+      transition: all 0.2s ease;
+      transform-style: preserve-3d;
+      perspective: 500px;
+      box-shadow: 0 8px 0 var(--primary-dark), 0 15px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    .btn-3d::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      z-index: -1;
+      transition: all 0.3s ease;
+    }
+    .btn-3d:hover { transform: translateY(4px); box-shadow: 0 4px 0 var(--primary-dark), 0 8px 10px rgba(0,0,0,0.3); }
+    .btn-3d:active { transform: translateY(8px); box-shadow: 0 0 0 var(--primary-dark); }
+    .btn-secondary { box-shadow: 0 8px 0 var(--secondary-dark), 0 15px 20px rgba(0,0,0,0.3); }
+    .btn-secondary::before { background: linear-gradient(45deg, var(--secondary), #64b5f6); }
+    .ad-container {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .ad-label { font-size: 12px; color: #aaa; margin-bottom: 10px; }
+    .ad-notification {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      z-index: 1000;
+      display: none;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+  </style>
+<link rel="me" href="https://draft.blogger.com/profile/14027277743665295484" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+  <div class="ad-notification" id="ad-notification">Ad completed! +0.50 points added</div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Premium Ad Reward Adsxuit</h1>
+      <div class="developer" onclick="window.location.href='https://t.me/CryptoEarningLab0'">Developed by Maruf</div>
+    </div>
+
+    <div class="content">
+      <div class="user-info">
+        <div class="user-badge">VIP USER</div>
+        <p>Welcome, <span id="user-name">to Adsxuit</span></p>
+        <p>User : <span id="user-id">Welcome </span></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Watched Ads</h3>
+          <div class="value" id="watched-ads">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Earned Points</h3>
+          <div class="value" id="earned-points">0.00</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progress to Bonus</span>
+          <span id="ads-progress">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="ad-container">
+        <div class="ad-label">ADSXUIT INTERSTITIAL AD</div>
+        <div class="buttons">
+          <button class="btn-3d" id="watch-ad-btn" onclick="watchAd()">🎬 Show Ad (+0.50)</button>
+          <button class="btn-3d btn-secondary" id="auto-ad-btn" onclick="startAutoAds()">🔁 Start Auto Ads</button>
+          <button class="btn-3d" id="stop-auto-btn" onclick="stopAutoAds()">⏹ Stop Auto Ads</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POINTS_PER_AD = 0.50;
+    const ADS_FOR_BONUS = 10;
+
+    let watchedAdsCount = 0;
+    let earnedPoints = 0;
+    let autoAdsRunning = false;
+
+    const watchedAdsEl = document.getElementById('watched-ads');
+    const earnedPointsEl = document.getElementById('earned-points');
+    const adsProgressEl = document.getElementById('ads-progress');
+    const progressFillEl = document.getElementById('progress-fill');
+    const adNotificationEl = document.getElementById('ad-notification');
+
+    function updateUI() {
+      watchedAdsEl.textContent = watchedAdsCount;
+      earnedPointsEl.textContent = earnedPoints.toFixed(2);
+      const progress = (watchedAdsCount % ADS_FOR_BONUS) / ADS_FOR_BONUS * 100;
+      adsProgressEl.textContent = `${Math.round(progress)}%`;
+      progressFillEl.style.width = `${progress}%`;
+    }
+
+    async function watchAd(callback) {
+      if (typeof show_10081280 === 'function') {
+        try {
+          await show_10081280();
+          addReward();
+          if (callback) callback();
+        } catch {
+          addReward();
+          if (callback) callback();
+        }
+      } else {
+        setTimeout(() => { addReward(); if (callback) callback(); }, 2000);
+      }
+    }
+
+    function addReward() {
+      watchedAdsCount++;
+      earnedPoints += POINTS_PER_AD;
+      if (watchedAdsCount % ADS_FOR_BONUS === 0) earnedPoints += 1.00;
+      updateUI();
+      showAdNotification("Ad completed! +0.50 points added");
+    }
+
+    function startAutoAds() {
+      autoAdsRunning = true;
+      document.getElementById('auto-ad-btn').textContent = "Auto Ads Running...";
+      runAutoAds();
+      showAdNotification("Auto Ads Started");
+    }
+
+    function runAutoAds() {
+      if (!autoAdsRunning) return;
+      watchAd(() => runAutoAds());
+    }
+
+    function stopAutoAds() {
+      autoAdsRunning = false;
+      document.getElementById('auto-ad-btn').textContent = "🔁 Start Auto Ads";
+      showAdNotification("Auto Ads Stopped");
+    }
+
+    function showAdNotification(msg) {
+      adNotificationEl.textContent = msg;
+      adNotificationEl.style.display = 'block';
+      setTimeout(() => adNotificationEl.style.display = 'none', 2000);
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
